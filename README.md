@@ -31,16 +31,23 @@ The stdio server forwards each message to the hosted server, so its tools are al
 
 ## CLI
 
+Install with Homebrew (needs Node, which Homebrew installs if missing), or run it with `npx` from this repo:
+
+```bash
+brew install davidcelekli/tap/davidcelekli-mcp
+npx -y github:davidcelekli/davidcelekli-mcp --help
+```
+
 Each command prints one JSON document. Errors go to stderr as JSON; usage errors exit 2, others 1.
 
 ```bash
-npx davidcelekli-mcp links
-npx davidcelekli-mcp career workday
-npx davidcelekli-mcp projects forecast
-npx davidcelekli-mcp wiki search net revenue retention
-npx davidcelekli-mcp wiki page metrics/arr-bridge
-npx davidcelekli-mcp skill revops-deal-desk
-npx davidcelekli-mcp ask "what did David do at People Data Labs?"
+davidcelekli-mcp links
+davidcelekli-mcp career workday
+davidcelekli-mcp projects forecast
+davidcelekli-mcp wiki search net revenue retention
+davidcelekli-mcp wiki page metrics/arr-bridge
+davidcelekli-mcp skill revops-deal-desk
+davidcelekli-mcp ask "what did David do at People Data Labs?"
 ```
 
 ## SDK
