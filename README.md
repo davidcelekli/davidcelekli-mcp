@@ -1,4 +1,4 @@
-# davidcelekli-mcp
+# David M. Celekli MCP server, CLI and SDK (davidcelekli-mcp)
 
 MCP server, CLI and JavaScript SDK for [davidcelekli.com](https://davidcelekli.com): David M. Celekli's career, results, projects and open-source work, plus the open-source [RevOps wiki](https://davidcelekli.com/wiki/) and [RevOps agent skills](https://github.com/davidcelekli/davidc-revops). Everything is read-only and free, with no account or key.
 
