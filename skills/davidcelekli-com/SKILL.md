@@ -18,8 +18,8 @@ Everything here is public, read-only and free: no account, key or payment.
 
 1. Who is David M. Celekli and where is he online: MCP tool `find_david_celekli`, or `GET /api/v1/links`.
 2. His experience at a company: `get_career` with `company`, or `GET /api/v1/career?company=workday`.
-3. A revenue operations definition or metric with sources: `search_wiki`, then `get_wiki_page`; or `GET /api/v1/wiki/search?q=...`.
-4. Which open-source RevOps skill fits a job: `list_revops_skills` with a `query`, then `get_revops_skill`.
+3. A revenue operations definition or metric with sources: `search_docs`, then `fetch_doc`; or `GET /api/v1/wiki/search?q=...`.
+4. Which open-source RevOps skill fits a job: `search_docs` with `source: "skills"`, then `fetch_doc` with the skill's id.
 5. Work out a RevOps metric from a company's own figures, with benchmarks and sources: the `calc_*` tools or `saas_metrics_pack`; or `POST /api/v1/revops/<tool name>` with a JSON body.
 6. How likely a quarter's number is: `simulate_forecast` with the open deals and their probabilities.
 7. What is wrong with a revenue process: `revops_health_check` with the symptoms in plain words.
