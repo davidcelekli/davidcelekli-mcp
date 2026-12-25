@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.davidcelekli/profile",
+  "title": "David M. Celekli profile",
+  "description": "David M. Celekli's career, results, projects, public repos and open-source work. Read-only.",
+  "version": "1.0.0",
+  "websiteUrl": "https://davidcelekli.com/mcp",
+  "repository": { "url": "https://github.com/davidcelekli/davidcelekli-mcp", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://davidcelekli.com/mcp/profile" }],
+  "packages": [{ "registryType": "npm", "identifier": "davidcelekli-mcp", "version": "1.0.0", "transport": { "type": "stdio" } }]
+}

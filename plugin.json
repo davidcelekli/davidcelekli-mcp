@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "davidcelekli",
+  "displayName": "davidcelekli.com",
+  "version": "1.0.0",
+  "description": "The davidcelekli.com MCP servers (David M. Celekli's profile and work; the RevOps wiki and skills) and a skill for using them. Read-only, no key.",
+  "author": { "name": "David M. Celekli", "url": "https://davidcelekli.com" },
+  "homepage": "https://davidcelekli.com/mcp",
+  "repository": "https://github.com/davidcelekli/davidcelekli-mcp",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://davidcelekli.com/privacy",
+  "keywords": ["mcp", "revops", "revenue-operations", "profile"]
+}

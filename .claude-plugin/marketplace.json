@@ -1,0 +1,15 @@
+{
+  "name": "davidcelekli-mcp",
+  "owner": {
+    "name": "David M. Celekli",
+    "url": "https://davidcelekli.com"
+  },
+  "plugins": [
+    {
+      "name": "davidcelekli",
+      "source": "./plugin",
+      "description": "The davidcelekli.com MCP servers: profile, and RevOps wiki and skills."
+    }
+  ],
+  "description": "The davidcelekli.com MCP servers as a Claude Code plugin."
+}

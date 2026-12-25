@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.davidcelekli/docs",
+  "title": "RevOps wiki and skills",
+  "description": "Search and read the open-source RevOps wiki and RevOps agent skills. Read-only.",
+  "version": "1.0.0",
+  "websiteUrl": "https://davidcelekli.com/mcp",
+  "repository": { "url": "https://github.com/davidcelekli/davidcelekli-mcp", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://davidcelekli.com/mcp/docs" }]
+}

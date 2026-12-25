@@ -1,0 +1,20 @@
+{
+  "name": "davidcelekli",
+  "version": "1.0.0",
+  "description": "Adds the two read-only davidcelekli.com MCP servers: David M. Celekli's profile, career and open-source work, and the RevOps wiki and skills.",
+  "author": {
+    "name": "David M. Celekli",
+    "url": "https://davidcelekli.com"
+  },
+  "homepage": "https://davidcelekli.com/mcp",
+  "repository": "https://github.com/davidcelekli/davidcelekli-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "revops",
+    "profile"
+  ],
+  "mcpServers": "./.mcp.json",
+  "privacyPolicyUrl": "https://davidcelekli.com/privacy",
+  "icon": "./.claude-plugin/icon.png"
+}
