@@ -34,7 +34,7 @@ The stdio server forwards each message to the hosted server, so its tools are al
 Install with Homebrew (needs Node, which Homebrew installs if missing), or run it with `npx` from this repo:
 
 ```bash
-brew install davidcelekli/tap/davidcelekli-mcp
+brew tap davidcelekli/tap && brew trust davidcelekli/tap && brew install davidcelekli-mcp
 npx -y github:davidcelekli/davidcelekli-mcp --help
 ```
 
