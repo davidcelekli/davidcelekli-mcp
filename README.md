@@ -31,11 +31,12 @@ The stdio server forwards each message to the hosted server, so its tools are al
 
 ## CLI
 
-Install with Homebrew (needs Node, which Homebrew installs if missing), or run it with `npx` from this repo:
+Install it from [npm](https://www.npmjs.com/package/davidcelekli-mcp) or Homebrew, or run it once with `npx`:
 
 ```bash
+npm install -g davidcelekli-mcp
 brew tap davidcelekli/tap && brew trust davidcelekli/tap && brew install davidcelekli-mcp
-npx -y github:davidcelekli/davidcelekli-mcp --help
+npx -y davidcelekli-mcp --help
 ```
 
 Each command prints one JSON document. Errors go to stderr as JSON; usage errors exit 2, others 1.

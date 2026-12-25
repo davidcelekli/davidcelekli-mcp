@@ -3,7 +3,7 @@
   "name": "com.davidcelekli/profile",
   "title": "David M. Celekli profile",
   "description": "David M. Celekli's career, results, projects, public repos and open-source work. Read-only.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://davidcelekli.com/mcp",
   "repository": {
     "url": "https://github.com/davidcelekli/davidcelekli-mcp",
@@ -13,6 +13,16 @@
     {
       "type": "streamable-http",
       "url": "https://davidcelekli.com/mcp/profile"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "davidcelekli-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }
