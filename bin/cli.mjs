@@ -2,6 +2,7 @@
 // davidcelekli-mcp: an MCP server over stdio (default) and a small CLI for davidcelekli.com.
 //   davidcelekli-mcp                 stdio MCP server for the profile tools
 //   davidcelekli-mcp mcp docs        stdio MCP server for the RevOps wiki and skills tools
+//   davidcelekli-mcp mcp revops      stdio MCP server for the RevOps calculators and simulations
 //   davidcelekli-mcp <command> ...   one JSON document on stdout; errors as JSON on stderr, exit 1 (usage 2)
 // The stdio server forwards each JSON-RPC message to the hosted Streamable HTTP server at
 // https://davidcelekli.com/mcp/<server>, so the tools are always the live ones.
@@ -11,13 +12,17 @@ import { createClient, BASE } from "../index.mjs";
 const HELP = `davidcelekli-mcp: MCP server and CLI for davidcelekli.com (read-only, no key)
 
 Usage:
-  davidcelekli-mcp [mcp [profile|docs]]   run an MCP server over stdio (default: profile)
+  davidcelekli-mcp [mcp [profile|docs|revops]]  run an MCP server over stdio (default: profile)
   davidcelekli-mcp links                  where to find David M. Celekli online
   davidcelekli-mcp profile | results | repos | contributions | contact
   davidcelekli-mcp career [company]
   davidcelekli-mcp projects [query]       davidcelekli-mcp project <slug>
   davidcelekli-mcp wiki search <query>    davidcelekli-mcp wiki page <path>    davidcelekli-mcp wiki sections
   davidcelekli-mcp skills [query]         davidcelekli-mcp skill <name>
+  davidcelekli-mcp metrics [query]        davidcelekli-mcp metric <name>       davidcelekli-mcp failure-mode <id>
+  davidcelekli-mcp health <symptom>       RevOps health check from a symptom in plain words
+  davidcelekli-mcp run <tool> '<json>'    run a RevOps calculator or simulation, e.g.
+                                          run calc_magic_number '{"net_new_arr":900000,"prior_quarter_sm":1000000}'
   davidcelekli-mcp ask <question>
   davidcelekli-mcp --version | --help
 
@@ -29,7 +34,7 @@ const fail = (code, message, exit = 1) => { process.stderr.write(JSON.stringify(
 const need = (v, what) => v || fail("usage", `Missing ${what}. Run davidcelekli-mcp --help.`, 2);
 
 async function stdioServer(server) {
-  if (!["profile", "docs"].includes(server)) fail("usage", "The MCP server is profile or docs.", 2);
+  if (!["profile", "docs", "revops"].includes(server)) fail("usage", "The MCP server is profile, docs or revops.", 2);
   const url = `${BASE}/mcp/${server}`;
   let version = null;
   const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
@@ -57,7 +62,7 @@ async function stdioServer(server) {
 async function main() {
   if (!cmd || cmd === "mcp") return stdioServer(rest[0] || "profile");
   if (cmd === "--help" || cmd === "-h" || cmd === "help") return console.log(HELP);
-  if (cmd === "--version" || cmd === "-v") return console.log("1.0.0");
+  if (cmd === "--version" || cmd === "-v") return console.log("1.1.0");
   const api = createClient();
   const q = rest.join(" ").trim();
   switch (cmd) {
@@ -73,6 +78,16 @@ async function main() {
     case "skills": return out(await api.skills({ query: q || undefined }));
     case "skill": return out(await api.skill(need(rest[0], "a skill name")));
     case "ask": return out(await api.ask(need(q, "a question")));
+    case "metrics": return out(await api.metrics({ q: q || undefined }));
+    case "metric": return out(await api.metric(need(q, "a metric name")));
+    case "failure-mode": return out(await api.failureMode(need(rest[0], "a failure-mode id")));
+    case "health": return out(await api.revops("revops_health_check", { symptoms: [need(q, "a symptom")] }));
+    case "run": {
+      const [tool, ...json] = rest;
+      let args;
+      try { args = JSON.parse(json.join(" ").trim() || "{}"); } catch { return fail("usage", "The arguments must be one JSON object, in quotes.", 2); }
+      return out(await api.revops(need(tool, "a tool name"), args));
+    }
     case "wiki": {
       const [sub, ...more] = rest; const arg = more.join(" ").trim();
       if (sub === "search") return out(await api.searchWiki(need(arg, "a search query")));

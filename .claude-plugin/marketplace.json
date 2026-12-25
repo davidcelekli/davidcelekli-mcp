@@ -8,7 +8,7 @@
     {
       "name": "davidcelekli",
       "source": "./plugin",
-      "description": "The davidcelekli.com MCP servers: profile, and RevOps wiki and skills."
+      "description": "The davidcelekli.com MCP servers: profile; RevOps wiki and skills; RevOps calculators and simulations."
     }
   ],
   "description": "The davidcelekli.com MCP servers as a Claude Code plugin."

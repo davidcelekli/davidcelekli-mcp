@@ -1,18 +1,43 @@
 {
   "name": "davidcelekli-mcp",
-  "version": "1.0.0",
-  "description": "MCP server, CLI and JavaScript SDK for davidcelekli.com: David M. Celekli's career, projects and open-source work, plus the RevOps wiki and agent skills. Read-only, no key.",
-  "keywords": ["mcp", "mcp-server", "model-context-protocol", "revops", "revenue-operations", "cli", "sdk", "davidcelekli"],
-  "homepage": "https://davidcelekli.com/mcp",
-  "repository": { "type": "git", "url": "git+https://github.com/davidcelekli/davidcelekli-mcp.git" },
+  "version": "1.1.0",
+  "description": "MCP server, CLI and JavaScript SDK for davidcelekli.com: David M. Celekli's career, projects and open-source work, the RevOps wiki and agent skills, and RevOps calculators and simulations. Read-only, no key.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "revops",
+    "revenue-operations",
+    "cli",
+    "sdk",
+    "davidcelekli",
+    "saas-metrics",
+    "forecasting"
+  ],
+  "homepage": "https://davidcelekli.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidcelekli/davidcelekli-mcp.git"
+  },
   "bugs": "https://github.com/davidcelekli/davidcelekli-mcp/issues",
   "author": "David M. Celekli (https://davidcelekli.com)",
   "license": "MIT",
   "type": "module",
   "mcpName": "com.davidcelekli/profile",
   "exports": "./index.mjs",
-  "bin": { "davidcelekli-mcp": "bin/cli.mjs" },
-  "files": ["index.mjs", "bin/", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/live.test.mjs" }
+  "bin": {
+    "davidcelekli-mcp": "bin/cli.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/live.test.mjs"
+  }
 }

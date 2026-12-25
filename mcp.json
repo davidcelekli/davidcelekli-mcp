@@ -1,7 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
   "mcpServers": {
-    "davidcelekli-profile": { "type": "streamable-http", "url": "https://davidcelekli.com/mcp/profile" },
-    "davidcelekli-docs": { "type": "streamable-http", "url": "https://davidcelekli.com/mcp/docs" }
+    "davidcelekli-profile": {
+      "type": "streamable-http",
+      "url": "https://davidcelekli.com/mcp/profile"
+    },
+    "davidcelekli-docs": {
+      "type": "streamable-http",
+      "url": "https://davidcelekli.com/mcp/docs"
+    },
+    "davidcelekli-revops": {
+      "type": "streamable-http",
+      "url": "https://davidcelekli.com/mcp/revops"
+    }
   }
 }

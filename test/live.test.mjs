@@ -31,6 +31,24 @@ test("the stdio MCP server lists tools", live, async () => {
   assert.ok(list.result.tools.some((t) => t.name === "find_david_celekli"));
 });
 
+test("the stdio MCP server forwards to the revops server", live, async () => {
+  const child = spawn(process.execPath, [new URL("../bin/cli.mjs", import.meta.url).pathname, "mcp", "revops"]);
+  let buf = "";
+  child.stdout.on("data", (d) => { buf += d; });
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "calc_magic_number", arguments: { net_new_arr: 900000, prior_quarter_sm: 1000000 } } }) + "\n");
+  child.stdin.end();
+  await new Promise((r) => child.on("close", r));
+  const reply = JSON.parse(buf.trim().split("\n")[0]);
+  assert.equal(reply.result.structuredContent.results[0].value, 0.9);
+});
+
+test("the SDK runs a RevOps calculator and reads a metric", live, async () => {
+  const r = await api.revops("calc_rule_of_40", { growth_pct: 30, profit_margin_pct: 15 });
+  assert.equal(r.results[0].value, 45);
+  assert.equal((await api.metric("NRR")).slug, "net-revenue-retention");
+  await assert.rejects(api.revops("calc_runway", { cash: 1 }), (e) => e instanceof DavidCelekliError && e.status === 400);
+});
+
 test("CLI usage errors exit 2 with JSON on stderr", async () => {
   const child = spawn(process.execPath, [new URL("../bin/cli.mjs", import.meta.url).pathname, "nonsense"]);
   let err = ""; child.stderr.on("data", (d) => { err += d; });

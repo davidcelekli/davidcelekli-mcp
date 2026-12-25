@@ -1,6 +1,16 @@
 {
   "mcpServers": {
-    "davidcelekli-profile": { "type": "http", "url": "https://davidcelekli.com/mcp/profile" },
-    "davidcelekli-docs": { "type": "http", "url": "https://davidcelekli.com/mcp/docs" }
+    "davidcelekli-profile": {
+      "type": "http",
+      "url": "https://davidcelekli.com/mcp/profile"
+    },
+    "davidcelekli-docs": {
+      "type": "http",
+      "url": "https://davidcelekli.com/mcp/docs"
+    },
+    "davidcelekli-revops": {
+      "type": "http",
+      "url": "https://davidcelekli.com/mcp/revops"
+    }
   }
 }

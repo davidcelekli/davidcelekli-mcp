@@ -23,6 +23,12 @@ export function createClient({ baseUrl = BASE, fetch: fetchImpl = globalThis.fet
     if (!res.ok) throw new DavidCelekliError(body, res.status);
     return body;
   };
+  const post = async (path, body) => {
+    const res = await fetchImpl(new URL(`/api/v1${path}`, baseUrl), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok) throw new DavidCelekliError(out, res.status);
+    return out;
+  };
   const enc = (s) => String(s).split("/").map(encodeURIComponent).join("/");
   return {
     links: () => get("/links"),
@@ -39,6 +45,11 @@ export function createClient({ baseUrl = BASE, fetch: fetchImpl = globalThis.fet
     skills: ({ query, limit, cursor } = {}) => get("/skills", { query, limit, cursor }),
     skill: (name) => get(`/skills/${enc(name)}`),
     contact: () => get("/contact"),
+    // RevOps calculators and simulations: revops("calc_magic_number", { net_new_arr: 9e5, prior_quarter_sm: 1e6 }).
+    revops: (tool, args = {}) => post(`/revops/${enc(tool)}`, args),
+    metrics: ({ q, kind, limit, cursor } = {}) => get("/revops/metrics", { q, kind, limit, cursor }),
+    metric: (name) => get(`/revops/metrics/${enc(name)}`),
+    failureMode: (slug) => get(`/revops/failure-modes/${enc(slug)}`),
     ask: async (text) => {
       const res = await fetchImpl(new URL("/ask", baseUrl), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ query: { text } }) });
       return res.json();
